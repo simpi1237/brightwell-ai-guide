@@ -10,33 +10,261 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SpaceRouteRouteImport } from './routes/$space/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as SpaceIndexRouteImport } from './routes/$space/index'
+import { Route as SpaceAppointmentsRouteImport } from './routes/$space/appointments'
+import { Route as SpaceDashboardRouteImport } from './routes/$space/dashboard'
+import { Route as SpaceProfileRouteImport } from './routes/$space/profile'
+import { Route as SpaceRecordsRouteImport } from './routes/$space/records'
+import { Route as SpaceSymptomsRouteImport } from './routes/$space/symptoms'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as SpaceAssistantIndexRouteImport } from './routes/$space/assistant.index'
+import { Route as SpaceAssistantThreadIdRouteImport } from './routes/$space/assistant.$threadId'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpaceRouteRoute = SpaceRouteRouteImport.update({
+  id: '/$space',
+  path: '/$space',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpaceIndexRoute = SpaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const SpaceAppointmentsRoute = SpaceAppointmentsRouteImport.update({
+  id: '/appointments',
+  path: '/appointments',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const SpaceDashboardRoute = SpaceDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const SpaceProfileRoute = SpaceProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const SpaceRecordsRoute = SpaceRecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const SpaceSymptomsRoute = SpaceSymptomsRouteImport.update({
+  id: '/symptoms',
+  path: '/symptoms',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpaceAssistantIndexRoute = SpaceAssistantIndexRouteImport.update({
+  id: '/assistant/',
+  path: '/assistant/',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const SpaceAssistantThreadIdRoute = SpaceAssistantThreadIdRouteImport.update({
+  id: '/assistant/$threadId',
+  path: '/assistant/$threadId',
+  getParentRoute: () => SpaceRouteRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$space': typeof SpaceRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
+  '/$space/appointments': typeof SpaceAppointmentsRoute
+  '/$space/dashboard': typeof SpaceDashboardRoute
+  '/$space/profile': typeof SpaceProfileRoute
+  '/$space/records': typeof SpaceRecordsRoute
+  '/$space/symptoms': typeof SpaceSymptomsRoute
+  '/api/chat': typeof ApiChatRoute
+  '/$space/': typeof SpaceIndexRoute
+  '/$space/assistant/$threadId': typeof SpaceAssistantThreadIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/$space/assistant/': typeof SpaceAssistantIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
+  '/$space/appointments': typeof SpaceAppointmentsRoute
+  '/$space/dashboard': typeof SpaceDashboardRoute
+  '/$space/profile': typeof SpaceProfileRoute
+  '/$space/records': typeof SpaceRecordsRoute
+  '/$space/symptoms': typeof SpaceSymptomsRoute
+  '/api/chat': typeof ApiChatRoute
+  '/$space': typeof SpaceIndexRoute
+  '/$space/assistant/$threadId': typeof SpaceAssistantThreadIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/$space/assistant': typeof SpaceAssistantIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$space': typeof SpaceRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
+  '/$space/appointments': typeof SpaceAppointmentsRoute
+  '/$space/dashboard': typeof SpaceDashboardRoute
+  '/$space/profile': typeof SpaceProfileRoute
+  '/$space/records': typeof SpaceRecordsRoute
+  '/$space/symptoms': typeof SpaceSymptomsRoute
+  '/api/chat': typeof ApiChatRoute
+  '/$space/': typeof SpaceIndexRoute
+  '/$space/assistant/$threadId': typeof SpaceAssistantThreadIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/$space/assistant/': typeof SpaceAssistantIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$space'
+    | '/about'
+    | '/contact'
+    | '/disclaimer'
+    | '/login'
+    | '/privacy'
+    | '/signup'
+    | '/welcome'
+    | '/$space/appointments'
+    | '/$space/dashboard'
+    | '/$space/profile'
+    | '/$space/records'
+    | '/$space/symptoms'
+    | '/api/chat'
+    | '/$space/'
+    | '/$space/assistant/$threadId'
+    | '/api/auth/$'
+    | '/$space/assistant/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/disclaimer'
+    | '/login'
+    | '/privacy'
+    | '/signup'
+    | '/welcome'
+    | '/$space/appointments'
+    | '/$space/dashboard'
+    | '/$space/profile'
+    | '/$space/records'
+    | '/$space/symptoms'
+    | '/api/chat'
+    | '/$space'
+    | '/$space/assistant/$threadId'
+    | '/api/auth/$'
+    | '/$space/assistant'
+  id:
+    | '__root__'
+    | '/'
+    | '/$space'
+    | '/about'
+    | '/contact'
+    | '/disclaimer'
+    | '/login'
+    | '/privacy'
+    | '/signup'
+    | '/welcome'
+    | '/$space/appointments'
+    | '/$space/dashboard'
+    | '/$space/profile'
+    | '/$space/records'
+    | '/$space/symptoms'
+    | '/api/chat'
+    | '/$space/'
+    | '/$space/assistant/$threadId'
+    | '/api/auth/$'
+    | '/$space/assistant/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SpaceRouteRoute: typeof SpaceRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
+  SignupRoute: typeof SignupRoute
+  WelcomeRoute: typeof WelcomeRoute
+  ApiChatRoute: typeof ApiChatRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +276,173 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$space': {
+      id: '/$space'
+      path: '/$space'
+      fullPath: '/$space'
+      preLoaderRoute: typeof SpaceRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$space/': {
+      id: '/$space/'
+      path: '/'
+      fullPath: '/$space/'
+      preLoaderRoute: typeof SpaceIndexRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/$space/appointments': {
+      id: '/$space/appointments'
+      path: '/appointments'
+      fullPath: '/$space/appointments'
+      preLoaderRoute: typeof SpaceAppointmentsRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/$space/dashboard': {
+      id: '/$space/dashboard'
+      path: '/dashboard'
+      fullPath: '/$space/dashboard'
+      preLoaderRoute: typeof SpaceDashboardRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/$space/profile': {
+      id: '/$space/profile'
+      path: '/profile'
+      fullPath: '/$space/profile'
+      preLoaderRoute: typeof SpaceProfileRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/$space/records': {
+      id: '/$space/records'
+      path: '/records'
+      fullPath: '/$space/records'
+      preLoaderRoute: typeof SpaceRecordsRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/$space/symptoms': {
+      id: '/$space/symptoms'
+      path: '/symptoms'
+      fullPath: '/$space/symptoms'
+      preLoaderRoute: typeof SpaceSymptomsRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$space/assistant/': {
+      id: '/$space/assistant/'
+      path: '/assistant'
+      fullPath: '/$space/assistant/'
+      preLoaderRoute: typeof SpaceAssistantIndexRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/$space/assistant/$threadId': {
+      id: '/$space/assistant/$threadId'
+      path: '/assistant/$threadId'
+      fullPath: '/$space/assistant/$threadId'
+      preLoaderRoute: typeof SpaceAssistantThreadIdRouteImport
+      parentRoute: typeof SpaceRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface SpaceRouteRouteChildren {
+  SpaceAppointmentsRoute: typeof SpaceAppointmentsRoute
+  SpaceDashboardRoute: typeof SpaceDashboardRoute
+  SpaceProfileRoute: typeof SpaceProfileRoute
+  SpaceRecordsRoute: typeof SpaceRecordsRoute
+  SpaceSymptomsRoute: typeof SpaceSymptomsRoute
+  SpaceIndexRoute: typeof SpaceIndexRoute
+  SpaceAssistantThreadIdRoute: typeof SpaceAssistantThreadIdRoute
+  SpaceAssistantIndexRoute: typeof SpaceAssistantIndexRoute
+}
+
+const SpaceRouteRouteChildren: SpaceRouteRouteChildren = {
+  SpaceAppointmentsRoute: SpaceAppointmentsRoute,
+  SpaceDashboardRoute: SpaceDashboardRoute,
+  SpaceProfileRoute: SpaceProfileRoute,
+  SpaceRecordsRoute: SpaceRecordsRoute,
+  SpaceSymptomsRoute: SpaceSymptomsRoute,
+  SpaceIndexRoute: SpaceIndexRoute,
+  SpaceAssistantThreadIdRoute: SpaceAssistantThreadIdRoute,
+  SpaceAssistantIndexRoute: SpaceAssistantIndexRoute,
+}
+
+const SpaceRouteRouteWithChildren = SpaceRouteRoute._addFileChildren(
+  SpaceRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SpaceRouteRoute: SpaceRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  LoginRoute: LoginRoute,
+  PrivacyRoute: PrivacyRoute,
+  SignupRoute: SignupRoute,
+  WelcomeRoute: WelcomeRoute,
+  ApiChatRoute: ApiChatRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

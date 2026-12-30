@@ -1,0 +1,8 @@
+{
+  "appName": "Healthcare AI+",
+  "theme": {
+    "light": { "background": "#ffffff", "foreground": "#152838", "primary": "#0c6478", "primaryForeground": "#ffffff", "border": "#dbe5ec", "ring": "#2f8fa6" },
+    "radiusPx": 14,
+    "colorScheme": "COLOR_SCHEME_LIGHT"
+  }
+}

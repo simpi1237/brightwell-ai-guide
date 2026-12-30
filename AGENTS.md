@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Screens reach data only through the `HealthServices` interfaces in `src/services/types.ts` (via `useServices()`). Why: a Java Spring Boot backend can replace `src/services/cloud/` without touching screens.
+- The first URL segment picks the implementation: `/app/*` uses `services/cloud`, `/demo/*` uses `services/demo`. Why: one set of screens, and sample data can never mix with real records.
+- Sign-in goes through `src/services/auth.ts` on Lovable Auth; passwords are entered on the hosted page. Why: the app never handles credentials.
+- Model calls live in `*.server.ts` / server functions / `src/routes/api/chat.ts` and require a signed-in user. Why: they bill the workspace.
+- Emergency detection is rule-based in `src/lib/emergency.ts` and overrides the model's urgency. Why: safety must not depend on a model reply.
