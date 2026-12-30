@@ -98,7 +98,9 @@ export interface ProfileService {
 
 export interface AppointmentService {
   list(): Promise<Appointment[]>;
-  book(input: Pick<Appointment, "specialty" | "visitType" | "startsAt" | "reason">): Promise<Appointment>;
+  book(
+    input: Pick<Appointment, "specialty" | "visitType" | "startsAt" | "reason">,
+  ): Promise<Appointment>;
   reschedule(id: string, startsAt: string): Promise<void>;
   cancel(id: string): Promise<void>;
 }

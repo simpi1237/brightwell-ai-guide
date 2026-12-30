@@ -35,9 +35,12 @@ export const cloudRecords = (userId: string): RecordService => ({
     }));
   },
   async upload(file, details) {
-    const extension = file.type === "application/pdf" ? "pdf" : file.type === "image/png" ? "png" : "jpg";
+    const extension =
+      file.type === "application/pdf" ? "pdf" : file.type === "image/png" ? "png" : "jpg";
     const path = `${userId}/${crypto.randomUUID()}.${extension}`;
-    const stored = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
+    const stored = await supabase.storage
+      .from(BUCKET)
+      .upload(path, file, { contentType: file.type });
     check(stored.error, "We couldn't upload this file. Please try again.");
     const { error } = await supabase.from("medical_records").insert({
       user_id: userId,

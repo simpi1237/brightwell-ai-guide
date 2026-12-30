@@ -6,7 +6,10 @@ import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/disclaimer")({
   head: () =>
-    pageMeta("Medical disclaimer", "Healthcare AI+ gives general information, not a medical diagnosis."),
+    pageMeta(
+      "Medical disclaimer",
+      "Healthcare AI+ gives general information, not a medical diagnosis.",
+    ),
   component: DisclaimerPage,
 });
 
@@ -33,8 +36,8 @@ function DisclaimerPage() {
       </PublicSection>
       <PublicSection title="Don’t delay care">
         <p>
-          Never ignore or postpone professional advice because of something you read here. Don’t start
-          or stop a medicine without your clinician.
+          Never ignore or postpone professional advice because of something you read here. Don’t
+          start or stop a medicine without your clinician.
         </p>
       </PublicSection>
     </PublicPage>

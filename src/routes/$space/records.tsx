@@ -207,7 +207,9 @@ function Reports({ only }: { only?: RecordCategory }) {
 }
 
 const fileSize = (bytes: number) =>
-  bytes < 1_000_000 ? `${Math.max(1, Math.round(bytes / 1000))} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`;
+  bytes < 1_000_000
+    ? `${Math.max(1, Math.round(bytes / 1000))} KB`
+    : `${(bytes / 1_000_000).toFixed(1)} MB`;
 
 function saveFile(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -260,7 +262,12 @@ function ReportCard({ record, onView }: { record: MedicalRecord; onView: () => v
           <Button size="sm" onClick={onView}>
             <Eye /> View
           </Button>
-          <Button size="sm" variant="outline" disabled={downloading} onClick={() => void download()}>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={downloading}
+            onClick={() => void download()}
+          >
             <Download /> {downloading ? "Saving…" : "Download"}
           </Button>
           <ConfirmButton
@@ -352,7 +359,11 @@ const MAX_FILE = 10 * 1024 * 1024;
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg"];
 
 const uploadSchema = z.object({
-  title: z.string().trim().min(1, "Give the report a name").max(160, "Keep this under 160 characters"),
+  title: z
+    .string()
+    .trim()
+    .min(1, "Give the report a name")
+    .max(160, "Keep this under 160 characters"),
   category: z.enum(["lab", "imaging", "visit", "prescription", "other"], "Choose a category"),
   recordDate: z
     .string()
@@ -533,7 +544,9 @@ function Prescriptions() {
                       {p.prescriber && `, ${p.prescriber}`}
                     </p>
                   </div>
-                  <Badge variant={active ? "secondary" : "outline"}>{active ? "Active" : "Ended"}</Badge>
+                  <Badge variant={active ? "secondary" : "outline"}>
+                    {active ? "Active" : "Ended"}
+                  </Badge>
                   <ConfirmButton
                     trigger={
                       <Button

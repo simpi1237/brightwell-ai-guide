@@ -102,7 +102,12 @@ export async function runSymptomAnalysis(report: unknown, context: string): Prom
     ],
     reasoning: { effort: "low" },
     text: {
-      format: { type: "json_schema", name: "symptom_guidance", schema: RESULT_SCHEMA, strict: true },
+      format: {
+        type: "json_schema",
+        name: "symptom_guidance",
+        schema: RESULT_SCHEMA,
+        strict: true,
+      },
     },
   });
   let text = "";

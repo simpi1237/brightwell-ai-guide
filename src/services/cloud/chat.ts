@@ -65,7 +65,9 @@ export const cloudChat = (userId: string): ChatService => ({
       throw new ServiceError("You seem to be offline. Check your connection and try again.");
     });
     if (!response.ok || !response.body) {
-      throw new ServiceError(response.status === 401 ? "Please sign in again to continue." : FAILED);
+      throw new ServiceError(
+        response.status === 401 ? "Please sign in again to continue." : FAILED,
+      );
     }
 
     const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();

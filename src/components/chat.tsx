@@ -54,7 +54,9 @@ export function ChatLayout({ activeId, children }: { activeId?: string; children
             <MessageSquarePlus /> New conversation
           </Link>
         </Button>
-        <h2 className="mt-7 mb-2 text-sm font-semibold text-muted-foreground">Past conversations</h2>
+        <h2 className="mt-7 mb-2 text-sm font-semibold text-muted-foreground">
+          Past conversations
+        </h2>
         <Loaded query={threads}>
           {(data) =>
             data.length === 0 ? (
@@ -218,7 +220,7 @@ export function ChatThreadView({ threadId }: { threadId: string }) {
   // After a failed reply the server may already hold the question; don't show it twice.
   const last = saved.at(-1);
   const showTurnText = turn && !(last?.role === "user" && last.content === turn.text);
-  const lastQuestion = turn?.text ?? saved.findLast((m) => m.role === "user")?.content ?? "";
+  const lastQuestion = turn?.text ?? saved.filter((m) => m.role === "user").at(-1)?.content ?? "";
   const unanswered = !turn && last?.role === "user" ? last.content : null;
 
   return (
@@ -285,7 +287,10 @@ export function ChatThreadView({ threadId }: { threadId: string }) {
               </div>
             ))}
           {(turn?.error || unanswered) && (
-            <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl bg-high p-4 text-sm text-high-ink">
+            <div
+              role="alert"
+              className="flex flex-wrap items-center gap-3 rounded-xl bg-high p-4 text-sm text-high-ink"
+            >
               <span className="flex-1">{turn?.error ?? "This question has no reply yet."}</span>
               <Button
                 size="sm"

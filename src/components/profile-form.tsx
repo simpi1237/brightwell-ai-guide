@@ -76,7 +76,9 @@ export function ProfileForm({
     onSave(parsed.data);
   }
 
-  const text = (key: "fullName" | "dateOfBirth" | "emergencyName" | "emergencyRelation" | "emergencyPhone") => ({
+  const text = (
+    key: "fullName" | "dateOfBirth" | "emergencyName" | "emergencyRelation" | "emergencyPhone",
+  ) => ({
     id: key,
     value: form[key],
     onChange: (e: { target: { value: string } }) => set(key)(e.target.value),
@@ -99,7 +101,12 @@ export function ProfileForm({
           <Input type="date" autoComplete="bday" {...text("dateOfBirth")} />
         </Field>
         <Field id="gender" label="Gender">
-          <OptionSelect id="gender" value={form.gender} onChange={set("gender")} options={GENDERS} />
+          <OptionSelect
+            id="gender"
+            value={form.gender}
+            onChange={set("gender")}
+            options={GENDERS}
+          />
         </Field>
         <Field id="bloodGroup" label="Blood group">
           <OptionSelect

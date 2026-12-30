@@ -2,26 +2,46 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { useServices } from "@/services/context";
-import { ServiceError, type HealthServices } from "@/services/types";
+import {
+  ServiceError,
+  type Appointment,
+  type Assessment,
+  type ChatThread,
+  type HealthEvent,
+  type HealthServices,
+  type MedicalRecord,
+  type Prescription,
+  type Profile,
+} from "@/services/types";
 
-const readers = {
-  profile: (s: HealthServices) => s.profile.get(),
-  events: (s: HealthServices) => s.profile.listEvents(),
-  appointments: (s: HealthServices) => s.appointments.list(),
-  records: (s: HealthServices) => s.records.list(),
-  prescriptions: (s: HealthServices) => s.records.listPrescriptions(),
-  assessments: (s: HealthServices) => s.symptoms.list(),
-  threads: (s: HealthServices) => s.chat.listThreads(),
+interface HealthData {
+  profile: Profile | null;
+  events: HealthEvent[];
+  appointments: Appointment[];
+  records: MedicalRecord[];
+  prescriptions: Prescription[];
+  assessments: Assessment[];
+  threads: ChatThread[];
+}
+
+type Resource = keyof HealthData;
+
+const readers: { [R in Resource]: (s: HealthServices) => Promise<HealthData[R]> } = {
+  profile: (s) => s.profile.get(),
+  events: (s) => s.profile.listEvents(),
+  appointments: (s) => s.appointments.list(),
+  records: (s) => s.records.list(),
+  prescriptions: (s) => s.records.listPrescriptions(),
+  assessments: (s) => s.symptoms.list(),
+  threads: (s) => s.chat.listThreads(),
 };
-
-type Resource = keyof typeof readers;
 
 /** Reads one kind of health data through whichever backend this space uses. */
 export function useHealth<R extends Resource>(resource: R) {
   const { services, scope } = useServices();
-  return useQuery({
+  return useQuery<HealthData[R]>({
     queryKey: [scope, resource],
-    queryFn: () => readers[resource](services) as ReturnType<(typeof readers)[R]>,
+    queryFn: () => readers[resource](services),
     staleTime: 30_000,
     retry: 1,
   });

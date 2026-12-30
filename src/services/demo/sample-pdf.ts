@@ -4,7 +4,9 @@ export function samplePdf(title: string, lines: string[]): Blob {
   const text = [
     "BT /F2 20 Tf 56 770 Td 0.05 0.39 0.47 rg (Healthcare AI+) Tj ET",
     `BT /F2 15 Tf 56 730 Td 0.08 0.16 0.22 rg (${escape(title)}) Tj ET`,
-    ...lines.map((line, i) => `BT /F1 11 Tf 56 ${698 - i * 20} Td 0.2 0.28 0.35 rg (${escape(line)}) Tj ET`),
+    ...lines.map(
+      (line, i) => `BT /F1 11 Tf 56 ${698 - i * 20} Td 0.2 0.28 0.35 rg (${escape(line)}) Tj ET`,
+    ),
     "BT /F1 9 Tf 56 48 Td 0.45 g (Sample document for demonstration. Not a real medical record.) Tj ET",
   ].join("\n");
 

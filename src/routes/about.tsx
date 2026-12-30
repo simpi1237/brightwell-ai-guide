@@ -4,7 +4,8 @@ import { DemoLink, PublicPage, PublicSection } from "@/components/public-shell";
 import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageMeta("About", "Why Healthcare AI+ exists, what it does and what it leaves to doctors."),
+  head: () =>
+    pageMeta("About", "Why Healthcare AI+ exists, what it does and what it leaves to doctors."),
   component: About,
 });
 

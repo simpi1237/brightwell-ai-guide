@@ -333,7 +333,10 @@ function SymptomForm({
 function Analyzing() {
   const { space } = useServices();
   return (
-    <div role="status" className="wash flex min-h-[28rem] flex-col items-center justify-center rounded-3xl p-8 text-center">
+    <div
+      role="status"
+      className="wash flex min-h-[28rem] flex-col items-center justify-center rounded-3xl p-8 text-center"
+    >
       <PulseLine active className="h-24 max-w-xl" />
       <p className="mt-6 font-display text-3xl font-bold">Looking at your symptoms</p>
       <p className="mt-2 max-w-md text-secondary-foreground">
@@ -418,7 +421,12 @@ function Result({ assessment }: { assessment: Assessment }) {
       )}
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <GuidanceList icon={ListChecks} title="Next steps" items={result.nextSteps} tone="bg-aqua" />
+        <GuidanceList
+          icon={ListChecks}
+          title="Next steps"
+          items={result.nextSteps}
+          tone="bg-aqua"
+        />
         <GuidanceList
           icon={HeartHandshake}
           title="Looking after yourself"
@@ -459,7 +467,10 @@ function Likelihood({ value }: { value: keyof typeof LEVELS }) {
         {[1, 2, 3].map((level) => (
           <span
             key={level}
-            className={cn("h-1.5 w-5 rounded-full bg-primary", level > LEVELS[value] && "opacity-20")}
+            className={cn(
+              "h-1.5 w-5 rounded-full bg-primary",
+              level > LEVELS[value] && "opacity-20",
+            )}
           />
         ))}
       </span>

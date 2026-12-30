@@ -60,7 +60,10 @@ export function AuthPage({ mode, search }: { mode: keyof typeof COPY; search: Au
       : undefined,
   );
 
-  async function finish(attempt: ReturnType<typeof authService.withGoogle>, kind: "google" | "email") {
+  async function finish(
+    attempt: ReturnType<typeof authService.withGoogle>,
+    kind: "google" | "email",
+  ) {
     setFailure(undefined);
     setPending(kind);
     try {
@@ -181,7 +184,12 @@ export function AuthPage({ mode, search }: { mode: keyof typeof COPY; search: Au
 
 function GoogleLogo() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" className="!size-[18px]">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="!size-[18px]"
+    >
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"

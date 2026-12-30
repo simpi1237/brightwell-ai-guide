@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { applyEmergencyOverride, symptomInputSchema, type AssessmentResult } from "@/lib/assessment";
+import {
+  applyEmergencyOverride,
+  symptomInputSchema,
+  type AssessmentResult,
+} from "@/lib/assessment";
 import { detectEmergency } from "@/lib/emergency";
 import { slotsFor, splitAppointments } from "@/lib/schedule";
 import type { Appointment } from "@/services/types";
@@ -28,10 +32,12 @@ const booking = (id: string, startsAt: Date, status: Appointment["status"] = "sc
   }) satisfies Appointment;
 
 describe("emergency symptoms", () => {
-  it.each(["I have chest pain", "I can’t breathe", "my speech: slurred speech", "Shortness of breath"])(
-    "flags %s",
-    (text) => expect(detectEmergency(text)).toBe("medical"),
-  );
+  it.each([
+    "I have chest pain",
+    "I can’t breathe",
+    "my speech: slurred speech",
+    "Shortness of breath",
+  ])("flags %s", (text) => expect(detectEmergency(text)).toBe("medical"));
 
   it("does not flag everyday symptoms", () => {
     expect(detectEmergency("runny nose and mild headache since yesterday")).toBeNull();
@@ -69,6 +75,10 @@ describe("appointments", () => {
 
 it("needs a symptom or a description before analysing", () => {
   const base = { duration: "1–3 days", severity: 3, ageGroup: "Adult (18–64)", details: "" };
-  expect(symptomInputSchema.safeParse({ ...base, symptoms: [], description: "" }).success).toBe(false);
-  expect(symptomInputSchema.safeParse({ ...base, symptoms: ["Cough"], description: "" }).success).toBe(true);
+  expect(symptomInputSchema.safeParse({ ...base, symptoms: [], description: "" }).success).toBe(
+    false,
+  );
+  expect(
+    symptomInputSchema.safeParse({ ...base, symptoms: ["Cough"], description: "" }).success,
+  ).toBe(true);
 });

@@ -91,7 +91,10 @@ function Appointments() {
                 ) : (
                   <ul className="divide-y rounded-2xl border bg-card px-5 shadow-card">
                     {past.map((a) => (
-                      <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-4">
+                      <li
+                        key={a.id}
+                        className="flex flex-wrap items-center justify-between gap-2 py-4"
+                      >
                         <div>
                           <p className="font-medium">{a.specialty}</p>
                           <p className="text-sm text-muted-foreground">{when(a.startsAt)}</p>
@@ -232,7 +235,11 @@ function BookingPanel({ taken, onClose }: { taken: Appointment[]; onClose: () =>
   if (book.data)
     return (
       <section role="status" className="rise-in wash mb-10 rounded-3xl p-8 text-center sm:p-12">
-        <CheckCircle2 className="mx-auto size-12 text-primary" strokeWidth={1.5} aria-hidden="true" />
+        <CheckCircle2
+          className="mx-auto size-12 text-primary"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
         <h2 className="mt-4 text-3xl font-bold">It’s in your planner</h2>
         <p className="mt-3 text-lg">
           {book.data.specialty}, {VISITS[book.data.visitType].label.toLowerCase()}
@@ -341,7 +348,8 @@ function RescheduleDialog({
 }) {
   const [slot, setSlot] = useState<Date | null>(null);
   const move = useHealthAction(
-    (s, input: { id: string; startsAt: string }) => s.appointments.reschedule(input.id, input.startsAt),
+    (s, input: { id: string; startsAt: string }) =>
+      s.appointments.reschedule(input.id, input.startsAt),
     { refresh: ["appointments"], success: "Appointment moved" },
   );
   const close = () => {

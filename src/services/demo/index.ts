@@ -125,7 +125,8 @@ export const createDemoServices = (): HealthServices => ({
     async analyze(input) {
       await pause(1800);
       // The result is always the same prewritten sample. Only the emergency rules read the input.
-      const emergency = detectEmergency(...input.symptoms, input.description, input.details) !== null;
+      const emergency =
+        detectEmergency(...input.symptoms, input.description, input.details) !== null;
       const result = applyEmergencyOverride(
         emergency
           ? {

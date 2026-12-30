@@ -172,7 +172,12 @@ function Features() {
                     : "bg-muted/50 hover:-translate-y-0.5 hover:bg-card hover:shadow-card",
                 )}
               >
-                <span className={cn("rounded-xl p-2.5 transition-transform group-hover:scale-105", f.tone)}>
+                <span
+                  className={cn(
+                    "rounded-xl p-2.5 transition-transform group-hover:scale-105",
+                    f.tone,
+                  )}
+                >
                   <f.icon className="size-5" aria-hidden="true" />
                 </span>
                 <span>
@@ -362,7 +367,11 @@ function Why() {
           <dl className="mt-8 divide-y">
             {REASONS.map((reason) => (
               <div key={reason.title} className="flex gap-4 py-6">
-                <reason.icon className="mt-1 size-6 shrink-0 text-primary" strokeWidth={1.7} aria-hidden="true" />
+                <reason.icon
+                  className="mt-1 size-6 shrink-0 text-primary"
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
                 <div>
                   <dt className="font-display text-xl font-semibold">{reason.title}</dt>
                   <dd className="mt-1 text-muted-foreground">{reason.text}</dd>

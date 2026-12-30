@@ -35,7 +35,12 @@ import { useServices } from "@/services/context";
 const NAV = [
   { to: "/$space/dashboard", label: "Dashboard", short: "Home", icon: LayoutDashboard },
   { to: "/$space/symptoms", label: "Symptom checker", short: "Symptoms", icon: Stethoscope },
-  { to: "/$space/assistant", label: "Health assistant", short: "Assistant", icon: MessageCircleHeart },
+  {
+    to: "/$space/assistant",
+    label: "Health assistant",
+    short: "Assistant",
+    icon: MessageCircleHeart,
+  },
   { to: "/$space/appointments", label: "Appointments", short: "Visits", icon: CalendarCheck },
   { to: "/$space/records", label: "Medical records", short: "Records", icon: FileText },
   { to: "/$space/profile", label: "Health profile", short: "Profile", icon: UserRound },
@@ -127,7 +132,10 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             to={item.to}
             params={{ space }}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-            activeProps={{ className: "bg-accent text-primary font-semibold", "aria-current": "page" }}
+            activeProps={{
+              className: "bg-accent text-primary font-semibold",
+              "aria-current": "page",
+            }}
           >
             <item.icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
             {item.label}
@@ -139,7 +147,11 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         {space === "app" ? (
           <SignOut />
         ) : (
-          <Button variant="ghost" className="mt-1 w-full justify-start text-muted-foreground" asChild>
+          <Button
+            variant="ghost"
+            className="mt-1 w-full justify-start text-muted-foreground"
+            asChild
+          >
             <Link to="/">
               <LogOut /> Leave demo
             </Link>

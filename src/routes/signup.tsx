@@ -5,7 +5,8 @@ import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/signup")({
   validateSearch: readAuthSearch,
-  head: () => pageMeta("Create your account", "Create a Healthcare AI+ account and patient profile."),
+  head: () =>
+    pageMeta("Create your account", "Create a Healthcare AI+ account and patient profile."),
   component: Signup,
 });
 

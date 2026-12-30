@@ -4,7 +4,8 @@ import { PublicPage, PublicSection } from "@/components/public-shell";
 import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => pageMeta("Privacy", "What Healthcare AI+ stores, who can see it and what the AI receives."),
+  head: () =>
+    pageMeta("Privacy", "What Healthcare AI+ stores, who can see it and what the AI receives."),
   component: Privacy,
 });
 
@@ -29,8 +30,8 @@ function Privacy() {
       <PublicSection title="What the AI receives">
         <p>
           When you check symptoms or chat, your text goes to an AI service together with your age,
-          gender, allergies and conditions. Your name, emergency contact and uploaded reports are not
-          sent.
+          gender, allergies and conditions. Your name, emergency contact and uploaded reports are
+          not sent.
         </p>
       </PublicSection>
       <PublicSection title="The demo">

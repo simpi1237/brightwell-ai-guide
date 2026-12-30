@@ -69,7 +69,12 @@ export function PublicHeader() {
             <Brand />
             <nav aria-label="Mobile" className="flex flex-col" onClick={() => setOpen(false)}>
               {NAV.map((item) => (
-                <Link key={item.hash} to="/" hash={item.hash} className="border-b py-3.5 font-medium">
+                <Link
+                  key={item.hash}
+                  to="/"
+                  hash={item.hash}
+                  className="border-b py-3.5 font-medium"
+                >
                   {item.label}
                 </Link>
               ))}

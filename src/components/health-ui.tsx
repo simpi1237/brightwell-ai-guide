@@ -85,7 +85,10 @@ export function UrgencyBadge({ urgency }: { urgency: Urgency }) {
 export function EmergencyBanner({ kind }: { kind: EmergencyKind }) {
   if (!kind) return null;
   return (
-    <div role="alert" className="rise-in rounded-2xl border-2 border-high-ink/40 bg-high p-5 text-high-ink">
+    <div
+      role="alert"
+      className="rise-in rounded-2xl border-2 border-high-ink/40 bg-high p-5 text-high-ink"
+    >
       <p className="flex items-center gap-2 font-display text-lg font-bold">
         <ShieldAlert className="size-5 shrink-0" aria-hidden="true" />
         {kind === "crisis" ? "You deserve help right now" : "This could be an emergency"}
@@ -110,8 +113,8 @@ export function Disclaimer({ className }: { className?: string }) {
     <p className={cn("flex gap-2 text-sm text-muted-foreground", className)}>
       <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>
-        General health information only. It is not a medical diagnosis and can't replace a doctor. In
-        an emergency, call your local emergency number.
+        General health information only. It is not a medical diagnosis and can't replace a doctor.
+        In an emergency, call your local emergency number.
       </span>
     </p>
   );

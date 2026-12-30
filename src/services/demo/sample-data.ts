@@ -250,7 +250,8 @@ export function createSampleState(): DemoState {
             {
               name: "Viral cold",
               likelihood: "more likely",
-              description: "An infection of the nose and throat that usually clears in 7 to 10 days.",
+              description:
+                "An infection of the nose and throat that usually clears in 7 to 10 days.",
               whyItFits: "Cough and sore throat started together.",
             },
             {
@@ -298,7 +299,12 @@ export function createSampleState(): DemoState {
       [
         "t2",
         [
-          { id: "m3", role: "user", content: "How can I sleep better with asthma?", createdAt: ago(6) },
+          {
+            id: "m3",
+            role: "user",
+            content: "How can I sleep better with asthma?",
+            createdAt: ago(6),
+          },
           {
             id: "m4",
             role: "assistant",

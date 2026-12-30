@@ -9,7 +9,9 @@ export const sendContactMessage = createServerFn({ method: "POST" })
     const { name, email, message, trap } = data;
     const id = crypto.randomUUID();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("contact_messages").insert({ id, name, email, message });
+    const { error } = await supabaseAdmin
+      .from("contact_messages")
+      .insert({ id, name, email, message });
     if (error) {
       console.error("Saving contact message failed", error.message);
       return { ok: false };

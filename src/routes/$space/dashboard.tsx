@@ -22,7 +22,13 @@ import { pageMeta } from "@/lib/page-meta";
 import { splitAppointments } from "@/lib/schedule";
 import { cn } from "@/lib/utils";
 import { useServices } from "@/services/context";
-import type { Appointment, Assessment, MedicalRecord, Prescription, Profile } from "@/services/types";
+import type {
+  Appointment,
+  Assessment,
+  MedicalRecord,
+  Prescription,
+  Profile,
+} from "@/services/types";
 
 export const Route = createFileRoute("/$space/dashboard")({
   head: () => pageMeta("Dashboard", "Your health overview.", { index: false }),
@@ -105,7 +111,9 @@ function Dashboard() {
             {next ? (
               <>
                 <p className="mt-2 font-display text-xl font-semibold">{next.specialty}</p>
-                <p className="mt-0.5 text-sm">{format(parseISO(next.startsAt), "EEEE d MMMM, h:mm a")}</p>
+                <p className="mt-0.5 text-sm">
+                  {format(parseISO(next.startsAt), "EEEE d MMMM, h:mm a")}
+                </p>
               </>
             ) : (
               <p className="mt-2 font-display text-xl font-semibold">
@@ -130,7 +138,10 @@ function Dashboard() {
         </section>
       )}
 
-      <section aria-label="Health overview" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <section
+        aria-label="Health overview"
+        className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      >
         <Stat
           icon={CalendarCheck}
           tone="bg-sky text-sky-ink"
@@ -222,7 +233,12 @@ function Dashboard() {
                 ) : (
                   <ul className="space-y-3">
                     {active.map((p) => (
-                      <Row key={p.id} icon={Pill} tone="bg-lilac text-lilac-ink" title={`${p.medication}, ${p.dosage}`}>
+                      <Row
+                        key={p.id}
+                        icon={Pill}
+                        tone="bg-lilac text-lilac-ink"
+                        title={`${p.medication}, ${p.dosage}`}
+                      >
                         {p.frequency}
                       </Row>
                     ))}
@@ -238,7 +254,12 @@ function Dashboard() {
                   ) : (
                     <ul className="space-y-3">
                       {data.slice(0, 3).map((r) => (
-                        <Row key={r.id} icon={FileText} tone="bg-aqua text-aqua-ink" title={r.title}>
+                        <Row
+                          key={r.id}
+                          icon={FileText}
+                          tone="bg-aqua text-aqua-ink"
+                          title={r.title}
+                        >
                           {format(parseISO(r.recordDate), "d MMM yyyy")}
                         </Row>
                       ))}
@@ -341,7 +362,12 @@ function timelineOf(
       text: `Checked symptoms: ${assessmentTitle(a)}`,
       icon: Stethoscope,
     })),
-    ...records.map((r) => ({ id: r.id, at: r.createdAt, text: `Saved ${r.title}`, icon: FileText })),
+    ...records.map((r) => ({
+      id: r.id,
+      at: r.createdAt,
+      text: `Saved ${r.title}`,
+      icon: FileText,
+    })),
     ...prescriptions.map((p) => ({
       id: p.id,
       at: p.createdAt,
